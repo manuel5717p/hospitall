@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE resources PUBLIC
+    "-//GlassFish.org//DTD GlassFish Application Server 3.1 Resource Definitions//EN"
+    "http://glassfish.org/dtds/glassfish-resources_1_5.dtd">
+
+<!--
+    NetBeans despliega este archivo automaticamente junto con la aplicacion.
+    Define el pool JDBC que referencia persistence.xml como "jdbc/hospitalDS".
+-->
+<resources>
+
+    <jdbc-connection-pool
+        name="HospitalPool"
+        res-type="javax.sql.DataSource"
+        datasource-classname="org.postgresql.ds.PGSimpleDataSource"
+        steady-pool-size="2"
+        max-pool-size="10"
+        connection-validation-method="auto-commit"
+        is-connection-validation-required="true">
+
+        <property name="ServerName"    value="aws-1-us-west-2.pooler.supabase.com"/>
+        <property name="PortNumber"    value="5432"/>
+        <property name="DatabaseName"  value="postgres"/>
+        <property name="User"          value="postgres.ipmxpfzdnedazhizdjjk"/>
+        <property name="Password"      value="4AiDz4kHddK10vat"/>
+        <property name="ssl"           value="true"/>
+        <property name="sslmode"       value="require"/>
+    </jdbc-connection-pool>
+
+    <jdbc-resource
+        enabled="true"
+        jndi-name="jdbc/hospitalDS"
+        object-type="user"
+        pool-name="HospitalPool"/>
+
+</resources>

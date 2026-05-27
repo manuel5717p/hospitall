@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<persistence version="3.0"
+    xmlns="https://jakarta.ee/xml/ns/persistence"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="https://jakarta.ee/xml/ns/persistence
+                        https://jakarta.ee/xml/ns/persistence/persistence_3_0.xsd">
+
+    <!--
+        Proveedor JPA: EclipseLink (incluido en GlassFish)
+        Tipo de transacción: JTA (gestionada por el contenedor)
+        DataSource JNDI: jdbc/hospitalDS (definido en glassfish-resources.xml)
+    -->
+    <persistence-unit name="hospitalPU" transaction-type="JTA">
+
+        <jta-data-source>jdbc/hospitalDS</jta-data-source>
+
+        <class>com.hospital.model.entity.Doctor</class>
+        <class>com.hospital.model.entity.Paciente</class>
+        <class>com.hospital.model.entity.Cita</class>
+        <class>com.hospital.model.entity.HistorialClinico</class>
+
+        <exclude-unlisted-classes>false</exclude-unlisted-classes>
+
+        <properties>
+            <!--
+                create-or-extend-tables:
+                  - Crea tablas nuevas (paciente, cita, historial_clinico)
+                  - Agrega columnas nuevas a tablas existentes (usuario)
+                  - NUNCA elimina datos existentes
+                Cambiar a "none" en produccion.
+            -->
+            <property name="eclipselink.ddl-generation"
+                      value="none"/>
+            <property name="eclipselink.ddl-generation.output-mode"
+                      value="database"/>
+            <property name="eclipselink.logging.level.sql" value="FINE"/>
+            <property name="eclipselink.logging.parameters"  value="true"/>
+        </properties>
+
+    </persistence-unit>
+</persistence>

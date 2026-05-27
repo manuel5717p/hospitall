@@ -1,0 +1,19 @@
+# Carpetas de compilación de Maven e IDEs
+target/
+.mtj.tmp/
+*.class
+
+# Configuraciones locales de NetBeans / Eclipse / VS Code
+nbproject/private/
+build/
+nbbuild/
+dist/
+nbdist/
+.settings/
+.classpath
+.project
+
+# Archivos del sistema y logs
+*.log
+.DS_Store
+Thumbs.db

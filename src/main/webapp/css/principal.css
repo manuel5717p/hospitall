@@ -1,0 +1,102 @@
+body {
+    font-family: sans-serif;
+    padding: 0;
+    margin: 0;
+    background: #EDEDED;
+}
+
+header > nav {
+    display: flex;
+    width: 100%;
+    background: gray;
+}
+
+header > nav > a {
+    display: block;
+    padding: 12px 20px;
+    cursor: pointer;
+    color: #ffffff;
+    text-decoration: none;
+    border-right: 2px solid #fff;
+    transition: all .3s ease;
+}
+
+header > nav > a:hover {
+    background: #2a5c8e;
+}
+
+main {
+    width: 960px;
+    margin: 30px auto;
+    padding: 20px;
+    background: #fff;
+    border-radius: 8px;
+}
+
+h1 {
+    color: #1a3c5e;
+}
+
+.informacion {
+    width: 55%;
+    padding-right: 20px;
+}
+
+.formulario {
+    width: 45%;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+}
+
+form > label {
+    font-weight: bold;
+    font-size: 15px;
+    margin-top: 10px;
+}
+
+form > input {
+    margin: 8px 0;
+    border: 1px solid #1a3c5e;
+    border-radius: 8px;
+    padding: 12px;
+    font-size: 16px;
+}
+
+form > button {
+    margin-top: 15px;
+    background: gray;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    padding: 15px;
+    cursor: pointer;
+    font-size: 15px;
+    transition: background .3s ease;
+}
+
+form > button:hover {
+    background: #2a5c8e;
+}
+
+.error {
+    color: red;
+    font-weight: bold;
+    margin: 10px 0;
+}
+
+.bienvenida {
+    text-align: center;
+    padding: 40px;
+}
+
+footer {
+    width: 100%;
+    background: gray;
+    color: #fff;
+    padding: 15px;
+    text-align: center;
+    margin-top: 30px;
+}
